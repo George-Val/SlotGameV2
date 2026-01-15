@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Slot Machine</title>
+    <link rel="stylesheet" href="slotstyle.css">
+</head>
+<body>
+  <div class="paytable-fixed">
+    <h3>Πίνακας Κερδών</h3>
+    <ul>
+        <li>7️⃣ <span>500</span></li>
+        <li>💎 / 🔔 <span>200</span></li>
+        <li>🍎 / 🍊 <span>100</span></li>
+        <li>🍒 / 🍓 <span>50</span></li>
+    </ul>
+    </div>
+    <div id="app">
+        <div id="balance-container">
+            Coins: <span id="coins-count">100</span>
+        </div>
+
+        <div class="doors">
+            <div class="door">
+                <div class="boxes"></div>
+            </div>
+            <div class="door">
+                <div class="boxes"></div>
+            </div>
+            <div class="door">
+                <div class="boxes"></div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button id="spinner" class="spin-btn">
+                SPIN <span class="spin-icon">⟳</span>
+            </button>
+        </div>
+                        
+        <p class="info"></p>
+    </div>
+    
+    <script src="java.js"></script>
+</body>
+</html>

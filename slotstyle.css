@@ -1,0 +1,233 @@
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  -webkit-box-sizing: inherit;
+  -moz-box-sizing: inherit;
+  box-sizing: inherit;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  background: #212121;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.doors {
+  display: flex;
+}
+
+.door {
+  background: #fafafa;
+  box-shadow: 0 0 3px 2px rgba(0, 0, 0, 0.4) inset;
+  width: 100px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 1ex;
+  margin: 1ch;
+}
+
+.boxes {
+  transition: transform 1s ease-in-out;
+}
+
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  /* ΠΡΟΣΘΕΣΕ ΤΙΣ ΠΑΡΑΚΑΤΩ ΔΥΟ ΓΡΑΜΜΕΣ */
+  width: 100px; 
+  height: 150px;
+}
+
+.buttons {
+  margin: 1rem 0 2rem 0;
+}
+
+button {
+  cursor: pointer;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin: 0 0.2rem 0 0.2rem;
+}
+
+.info {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+}
+
+/* === PRAGMATIC STYLE BUTTONS === */
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+#balance-container {
+  font-size: 24px;
+  color: #ffd700; /* Χρυσό χρώμα */
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px #000;
+}
+
+/* SPIN BUTTON - ΤΑΙΡΙΑΣΜΑ ΜΕ ΤΟΝ ΠΙΝΑΚΑ */
+.spin-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #ffd700; /* Χρυσό περίγραμμα όπως ο πίνακας */
+  cursor: pointer;
+
+  /* Μαύρο gradient φόντο */
+  background: radial-gradient(circle at top, #444, #000);
+
+  box-shadow:
+    0 0 15px rgba(255, 215, 0, 0.4), /* Χρυσή λάμψη */
+    0 8px 20px rgba(0, 0, 0, 0.6);
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #ffd700; /* Χρυσά γράμματα */
+  font-weight: bold;
+}
+
+.spin-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+.spin-btn:active {
+  transform: scale(0.9); /* Μικραίνει αρκετά όταν το πατάς */
+  filter: brightness(1.5); /* Φωτίζει στιγμιαία */
+}
+
+/* Animation για το εικονίδιο ⟳ να γυρίζει όσο το spin είναι ενεργό */
+.spinning-icon {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Το εικονίδιο μέσα στο κουμπί */
+.spin-icon {
+  font-size: 2rem;
+  color: #ffd700; 
+}
+
+/* RESET BUTTON */
+.reset-btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid #666;
+  background: linear-gradient(#555, #333);
+  color: #fff;
+  cursor: pointer;
+
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.reset-btn:hover {
+  background: linear-gradient(#666, #444);
+}
+
+.paytable-fixed {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 15px;
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  font-family: sans-serif;
+  z-index: 100;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.paytable-fixed h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: #ffd700;
+  text-align: center;
+  border-bottom: 1px solid #444;
+}
+
+.paytable-fixed ul {
+  list-style: none; /* Αυτό αφαιρεί τις τελείες (bullets) */
+  padding: 0;
+  margin: 0;
+}
+
+.paytable-fixed li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+}
+
+.paytable-fixed span {
+  color: #6bff8b;
+  font-weight: bold;
+}
+
+.info {
+  font-family: sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  height: 50px; /* Σταθερό ύψος για να μην κουνιέται το κουμπί */
+}
+
+/* Εφέ "Τρέμουλο" (για όταν χάνει ή τελειώνουν τα λεφτά) */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Εφέ "Παλμός" (για το κείμενο της νίκης) */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Κλάσεις που θα ενεργοποιούμε μέσω JS */
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.animate-pulse {
+  animation: pulse 0.6s infinite;
+}
